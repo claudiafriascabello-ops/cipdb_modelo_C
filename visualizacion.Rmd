@@ -1,0 +1,28 @@
+---
+title: "visualizacion.Rmd"
+author: "Claudia Frías Cabello"
+date: "2026-12-07"
+output: 
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Fase 2: Representación gráfica de resultados.
+
+```{r grafics, echo=FALSE}
+
+library(dplyr)
+library(ggplot2)
+
+iris |> 
+  ggplot(aes(x = Species, y = Sepal.Length, colour = Species))+
+  geom_boxplot(show.legend = F, outliers = F)+
+  geom_jitter(width = 0.4, alpha = 0.3, show.legend = F)+
+  labs(title = "Largurasegún especie", x = "", y = "cm")
+
+```
+
