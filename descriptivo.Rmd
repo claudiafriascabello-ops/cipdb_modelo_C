@@ -1,0 +1,29 @@
+---
+title: "descriptivo.Rmd"
+author: "Claudia Frías Cabello"
+date: "`r Sys.Date()`"
+output: 
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, include = TRUE, warning = FALSE, message = FALSE)
+```
+
+Fase 1: Análisis estadístico descriptivo.
+
+```{r descriptivo, echo=FALSE}
+
+library(dplyr)
+library(usethis)
+library(ggplot2)
+
+iris |> 
+  group_by(Species) |> 
+  summary() |> 
+  knitr::kable(align = "c", caption = "Estadísiticos descriptivos por especie")
+
+
+```
+
